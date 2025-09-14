@@ -1,0 +1,28 @@
+<div class="dropdown-container" #dropDownContainer>
+  <lib-input
+    label="Country"
+    [suffixIcon]="'sort-down'"
+    (suffixClick)="isOpened = !isOpened"
+    [control]="interalInputControl"
+    placeholder="Select a country"
+    [readonly]="!searchable || readonly"
+    (onFocus)="onInputFocus()"
+    (input)="onSearch($event)"
+  ></lib-input>
+
+  <ul *ngIf="isOpened" class="dropdown-list">
+    <li class="dropdown-selected" (click)="handleDefaultSelect()">
+      {{ "Select" }}
+    </li>
+    <li
+      *ngFor="let option of filteredOptions"
+      tabindex="0"
+      (click)="onSelect(option)"
+      (keydown.enter)="onSelect(option, $event)"
+      (keydown.space)="onSelect(option, $event)"
+    >
+      {{ option[bindLabelKey] }}
+    </li>
+    <li *ngIf="filteredOptions.length === 0">No Data Found</li>
+  </ul>
+</div>

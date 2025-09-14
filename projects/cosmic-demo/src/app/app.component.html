@@ -1,0 +1,166 @@
+<lib-button
+  variant="outlined"
+  (onClick)="toggleTheme($event)"
+  [variant]="'outlined'"
+  [iconOnly]="true"
+  [suffixIcon]="'search'"
+></lib-button>
+<br /><br /><br />
+<form [formGroup]="appForm">
+  <lib-input
+    label="Username"
+    placeholder="Enter User Name"
+    [control]="appForm.get('inputControl')"
+    [infoText]="'Enter your user name'"
+    [suffixIcon]="'search'"
+  ></lib-input>
+  <!-- [disabled]="true"
+  <lib-checkbox
+    label="I agree to terms and conditions"
+    [formControlName]="'checkboxControl'"
+  ></lib-checkbox> -->
+  <!-- [disabled]="true" -->
+  {{ appForm.value | json }}
+
+  <br />
+  <lib-radio
+    *ngIf="radioOptions?.length"
+    formControlName="radioControl"
+    [options]="radioOptions"
+    label="Are you resident of India"
+  >
+  </lib-radio>
+</form>
+
+<lib-button
+  variant="filled"
+  prefixIcon="search"
+  label=" small"
+  size="small"
+  shape="rounded-edge"
+  [disabled]="false"
+  (onClick)="submit($event)"
+  [loading]="submitLoading"
+></lib-button>
+<lib-button
+  variant="filled"
+  prefixIcon="search"
+  label="search md"
+  size="medium"
+  shape="rounded-edge"
+  [disabled]="false"
+></lib-button>
+<lib-button
+  variant="filled"
+  prefixIcon="search"
+  label="search lg"
+  size="large"
+  shape="rounded-edge"
+  [disabled]="true"
+></lib-button>
+<lib-button
+  variant="danger"
+  prefixIcon="search"
+  label="search"
+  size="large"
+  shape="rounded-edge"
+  [disabled]="false"
+></lib-button>
+<lib-button
+  variant="danger"
+  prefixIcon="search"
+  label="search"
+  size="large"
+  shape="rounded-edge"
+  [disabled]="false"
+  [loading]="true"
+></lib-button>
+<lib-toggle
+  [labelOn]="'Enabled'"
+  [labelOff]="'Disabled'"
+  (toggled)="onToggle($event)"
+  [control]="appForm.get('toggle')"
+></lib-toggle>
+
+<p>TOoltipppp</p>
+<lib-tooltip
+  [content]="'Hello World'"
+  [tooltipHeight]="'100px'"
+  [tooltipWidth]="'100px'"
+  [theme]="'light'"
+>
+  >
+</lib-tooltip>
+
+<div style="margin-left: 45%">
+  <lib-tooltip
+    [content]="templateTooltip"
+    [theme]="'dark'"
+    [position]="'top'"
+  ></lib-tooltip>
+</div>
+<ng-template #templateTooltip>
+  <div>Tooltip Header</div>
+  <div>
+    Tooltip Body fhdsfds jdfg kfkjdkj kjhkjfhdkhkj jhkjsfhkjdh
+    <p>hello</p>
+    <ul>
+      7987
+    </ul>
+    <ul>
+      989
+    </ul>
+    <ul>
+      989
+    </ul>
+  </div>
+</ng-template>
+
+<div>
+  customTrigger
+  <lib-tooltip
+    [customTrigger]="triggerInfo"
+    [content]="editPopup"
+    position="right"
+  >
+  </lib-tooltip>
+  <ng-template #triggerInfo
+    ><span style="color: blue; font-size: 20px; background-color: antiquewhite"
+      >Hover✏️</span
+    ></ng-template
+  >
+  <ng-template #editPopup>
+    <div style="color: bisque">header</div>
+    <div>
+      body Lorem ipsum dolor sit amet consectetur adipisicing elit. Tempora
+      libero quaerat cumque cum. Lorem, ipsum dolor sit amet consectetur
+      adipisicing elit. Reprehenderit ullam expedita voluptate ratione at?
+      Reprehenderit ex facere doloremque sequi suscipit natus ipsa iusto earum,
+      fugit repellat ut omnis aliquid. Temporibus!
+    </div>
+  </ng-template>
+</div>
+
+<lib-dropdown
+  [options]="countries"
+  bindLabelKey="name"
+  bindValueKey="id"
+  [control]="appForm.get('countryId')"
+  [searchable]="true"
+>
+</lib-dropdown>
+<div>regular text jkfdhf</div>
+<!-- <img src="assets/icons/search.svg" alt="darklight" /> -->
+
+<lib-radio
+  *ngIf="radioOptions?.length"
+  formControlName="radioControl"
+  [options]="radioOptions"
+  label="Are you resident of India"
+>
+</lib-radio>
+<lib-expansion-panel [header]="'Data'">
+  <p>Hello Everyone</p>
+  <p>I am Data</p>
+  <img width="200px" height="200px" src="../assets/icons/info.svg" />
+</lib-expansion-panel>

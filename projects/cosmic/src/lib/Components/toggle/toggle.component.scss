@@ -1,0 +1,38 @@
+.lib-toggle {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  &[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .toggle-track {
+    width: 40px;
+    height: 20px;
+    background-color: #ccc;
+    border-radius: 10px;
+    position: relative;
+    transition: background-color 0.2s ease-in-out;
+    .toggle-thumb {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background-color: #fff;
+      border-radius: 50%;
+      transition: left 0.2s ease-in-out;
+      &.checked {
+        left: 21px;
+      }
+    }
+  }
+
+  &[aria-checked="true"] .toggle-track {
+    background-color: #004c97;
+  }
+  &[aria-checked="true"] .toggle-label {
+    font: var(--cosmic-input-label-focused);
+  }
+}

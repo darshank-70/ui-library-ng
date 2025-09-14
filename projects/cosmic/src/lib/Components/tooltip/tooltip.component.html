@@ -1,0 +1,28 @@
+<div
+  class="tooltip-wrapper"
+  (mouseenter)="showTooltip()"
+  (mouseleave)="hideToolTip()"
+>
+  <!--  -->
+  <ng-container *ngIf="customTrigger; else defaultTrigger">
+    <ng-container *ngTemplateOutlet="customTrigger"></ng-container>
+  </ng-container>
+  <ng-template #defaultTrigger>
+    <span class="trigger-icon" class="info-icon">ℹ️</span>
+  </ng-template>
+  <div
+    class="tooltip-content {{ theme }} {{ position }}"
+    [style.width]="tooltipWidth || '320px'"
+    [style.height]="tooltipHeight || '200px'"
+    [class.isVisible]="isVisible"
+    role="tooltip"
+    *ngIf="isVisible"
+  >
+    <ng-container *ngIf="isTemplateRef(content); else plainTextContent">
+      <ng-container *ngTemplateOutlet="content"></ng-container>
+    </ng-container>
+    <ng-template #plainTextContent>
+      {{ content }}
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+  <div class="cosmic-input-container">
+    <div class="input-wrapper">
+      <label
+        class="input-label text-grey-sm"
+        [class.floating]="isFocused || !!control?.value"
+      >
+        {{ label }}
+        <span *ngIf="isRequired" class="required-field-indicator">*</span>
+      </label>
+
+      <div
+        class="input-container"
+        [ngClass]="{
+          focused: isFocused,
+          'field-error-border': shouldShowErrorText,
+          'field-disabled-color': disabled
+        }"
+      >
+        <input
+          [formControl]="control"
+          [placeholder]="isFocused ? placeholder : ''"
+          (focus)="handleOnFocus($event)"
+          (blur)="handleOnBlur($event)"
+          [disabled]="disabled"
+          [readonly]="readonly"
+          [libOnlyNumbers]="onlyNumbers"
+          [attr.aria-label]="label"
+          [attr.aria-describedby]="infoText ? 'infoText' : null"
+        />
+        <img
+          *ngIf="suffixIcon"
+          [src]="'assets/icons/' + suffixIcon + '.svg'"
+          alt="{{ suffixIcon }} icon"
+          class="suffix-icon"
+          (click)="handleSuffixIconClick($event)"
+        />
+      </div>
+      <div
+        *ngIf="shouldShowErrorText"
+        class="field-error-message"
+        [@shakeTrigger]
+      >
+        {{ errorText }}
+      </div>
+    </div>
+  </div>

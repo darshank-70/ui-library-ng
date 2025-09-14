@@ -1,0 +1,12 @@
+<div class="expansion-header" (click)="toggleExpansion()">
+  <span>{{ header }}</span>
+  <img
+    class="toggle-icon"
+    [class.expanded]="expanded"
+    src="assets/icons/sort-down.svg"
+    alt=""
+  />
+</div>
+<div *ngIf="expanded" class="expansion-body">
+  <ng-content></ng-content>
+</div>

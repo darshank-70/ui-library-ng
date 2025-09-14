@@ -1,0 +1,49 @@
+<button
+  class="lib-button"
+  [ngClass]="[
+    size,
+    variant,
+    shape,
+    loading ? 'loading' : '',
+    !loading && isDisabled ? 'disabled' : ''
+  ]"
+  [disabled]="loading || isDisabled"
+  (click)="handleClick($event)"
+>
+  <!-- Loader Icon -->
+  <ng-container *ngIf="loading">
+    <div class="loader-text">Loading...</div>
+  </ng-container>
+
+  <!-- Icon before -->
+  <img
+    class="svg-icon"
+    *ngIf="!loading && prefixIcon && !iconOnly"
+    [src]="'assets/icons/' + prefixIcon + '.svg'"
+    alt="Prefix icon"
+  />
+
+  <!-- If content is projected (between tags) -->
+  <ng-container *ngIf="!loading && hasProjectedContent">
+    <ng-content></ng-content>
+  </ng-container>
+
+  <!-- Else fallback to label input -->
+  <span *ngIf="!loading && !hasProjectedContent && label">{{ label }}</span>
+
+  <!-- Icon after -->
+  <img
+    class="svg-icon"
+    *ngIf="!loading && suffixIcon && !iconOnly"
+    [src]="'assets/icons/' + suffixIcon + '.svg'"
+    alt="Suffix icon"
+  />
+
+  <!-- Icon-only mode -->
+  <img
+    class="svg-icon"
+    *ngIf="!loading && iconOnly && prefixIcon"
+    [src]="'assets/icons/' + prefixIcon + '.svg'"
+    alt="Icon only"
+  />
+</button>

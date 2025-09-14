@@ -1,0 +1,45 @@
+.dropdown-container {
+  position: relative;
+  width: 100%;
+  .dropdown-selected {
+    border: 1px solid #ccc;
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: none;
+    border-top: none;
+    color: #adadad;
+  }
+  .dropdown-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 5px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    box-shadow: rgba(0, 0, 0, 0.15) 0px 1px 10px;
+    li {
+      padding: 10px;
+      cursor: pointer;
+
+      &:hover {
+        background-color: #f5f5f5;
+      }
+      &:focus {
+        background-color: #f5f5f5;
+        color: #004c97;
+      }
+    }
+  }
+  .drp-input-field {
+    width: 98%;
+    overflow: hidden;
+    padding: 10px;
+  }
+}

@@ -1,0 +1,105 @@
+.svg-icon {
+  height: 20px;
+  width: 20px;
+}
+.lib-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  border-radius: 0.5rem;
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  // handle the variant for button
+
+  &.filled {
+    // in filled we have hover, disabled state
+    background-color: var(--cosmic-primary);
+    color: var(--cosmic-primary-contrast);
+    &.hover {
+      background-color: var(--cosmic-primary-dark);
+    }
+    &.disabled {
+      background-color: var(--cosmic-disabled-bg);
+      color: var(--cosmic-disabled-text);
+      cursor: not-allowed;
+    }
+  }
+  //variant: Outlined
+  &.outlined {
+    background-color: transparent;
+    color: var(--cosmic-primary);
+    border: 2px solid var(--cosmic-primary);
+
+    &:hover {
+      background-color: var(--cosmic-primary-light);
+    }
+
+    &.disabled {
+      color: var(--cosmic-disabled-text);
+      border-color: var(--cosmic-disabled-text);
+      cursor: not-allowed;
+    }
+  }
+  // variant : Danger
+  &.danger {
+    background-color: var(--cosmic-danger-bg);
+    color: var(--cosmic-danger-text);
+  }
+  &.transparent {
+    background-color: transparent;
+    color: var(--cosmic-primary);
+    &:hover {
+      background-color: var(--cosmic-primary-light);
+    }
+  }
+  // Handling the 3 differnet size
+  &.small {
+    width: 90px;
+    height: 35px;
+    padding: 0.25rem 0.5rem;
+    font: var(--font-small-poppins);
+  }
+  &.medium {
+    width: 110px;
+    height: 40px;
+    font: var(--font-medium-poppins);
+    padding: 0.5rem 1rem;
+  }
+  &.large {
+    width: 140px;
+    height: 50px;
+    padding: 0.75rem 1.5rem;
+    font: var(--font-large-poppins);
+  }
+  // handle 2 differnet shape
+  // By :default it is squared.
+  // handling circle
+  &.rounded-edge {
+  }
+  &.ellipse {
+    border-radius: 30%;
+  }
+  &.disabled {
+    background-color: var(--cosmic-disabled-bg);
+    color: var(--cosmic-disabled-text);
+    cursor: not-allowed;
+
+    &:active {
+      transform: none;
+    }
+    &.loading {
+      opacity: 1;
+    }
+  }
+  &.loading {
+    opacity: 0.5;
+    cursor: progress;
+  }
+}

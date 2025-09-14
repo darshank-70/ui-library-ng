@@ -1,0 +1,21 @@
+<div class="lib-radio-container" [class.disabled]="isDisabled">
+  <div
+    class="radio-option"
+    *ngFor="let radioOption of options"
+    (click)="selectValue(radioOption.value)"
+    tabindex="0"
+    role="radio"
+    [attr.aria-checked]="isSelected(radioOption.value)"
+    [attr.aria-disabled]="isDisabled"
+  >
+    <!-- outer circle -->
+    <span class="outer-circle">
+      <span *ngIf="isSelected(radioOption.value)" class="inner-dot"> </span>
+    </span>
+    <span
+      class="option-label"
+      [class.selected]="isSelected(radioOption.value)"
+      >{{ radioOption.label }}</span
+    >
+  </div>
+</div>

@@ -1,0 +1,54 @@
+.expansion-header {
+  font: var(--font-large-poppins);
+  color: #004c97;
+  font-weight: 600;
+  box-shadow: 1px 1px 4px #cfcfdb;
+  cursor: pointer;
+  margin-bottom: 0px;
+  padding: 12px;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  .toggle-icon {
+    height: 30px;
+    &.expanded {
+      transform: rotate(180deg);
+      transition: all 0.2s ease-in-out;
+    }
+  }
+  &:hover {
+    background-color: #afafb829;
+  }
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.expansion-body {
+  box-shadow: 1px 1px 4px #cfcfdb;
+  padding: 12px 12px;
+  animation: openchange 0.2s ;
+}
+@keyframes openchange {
+  0% {
+    height: 0px;
+    opacity: 0;
+  }
+  10% {
+    height: 10%;
+    opacity: 0.1;
+  }
+  50% {
+    height: 50%;
+    opacity: 0.5;
+  }
+  60% {
+    height: 60%;
+    opacity: 0.6;
+  }
+  100% {
+    height: auto;
+  }
+}

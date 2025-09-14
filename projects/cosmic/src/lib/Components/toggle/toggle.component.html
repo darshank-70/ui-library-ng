@@ -1,0 +1,15 @@
+<div
+  class="lib-toggle"
+  role="switch"
+  [attr.aria-checked]="value"
+  [attr.aria-disabled]="control?.disabled"
+  tabindex="0"
+  (click)="toggle()"
+  (keydown.space)="toggle()"
+  (keydown.enter)="toggle()"
+>
+  <div class="toggle-track">
+    <div class="toggle-thumb" [class.checked]="value"></div>
+  </div>
+  <span class="toggle-label">{{ value ? labelOn : labelOff }}</span>
+</div>

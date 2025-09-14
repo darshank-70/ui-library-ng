@@ -1,0 +1,33 @@
+.lib-radio-container {
+  display: flex;
+  gap: 1%;
+  .radio-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    .outer-circle {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #004c97;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      .inner-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: #004c97;
+      }
+    }
+    .option-label {
+      font: var(--font-medium-poppins);
+      font-weight: 600;
+      margin-left: 2%;
+      &.selected {
+        color: #004c97;
+        font-weight: 600;
+      }
+    }
+  }
+}
